@@ -1,0 +1,32 @@
+[project]
+name = "gdrive-sync"
+version = "0.2.0"
+description = "A configurable desktop app for comparing and downloading files from public Google Drive folders"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "beautifulsoup4>=4.12,<5",
+    "requests>=2.31,<3",
+]
+
+[project.gui-scripts]
+drive-sync = "drive_sync:main"
+
+[dependency-groups]
+dev = [
+    "pyinstaller>=6.22,<7",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = [
+    "drive_sync",
+    "drive_sync_client",
+    "drive_sync_config",
+    "drive_sync_gui",
+    "drive_sync_sync",
+]
